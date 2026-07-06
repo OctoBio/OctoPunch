@@ -1,0 +1,24 @@
+name: Compiler le VST3
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Configurer
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Compiler
+        run: cmake --build build --config Release --target OctoPunch_VST3
+
+      - name: Publier le plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: OctoPunch-VST3-Windows
+          path: build/OctoPunch_artefacts/Release/VST3/
